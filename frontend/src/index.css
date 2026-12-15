@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  --color-basil-50: #eef8f1;
+  --color-basil-100: #d6efdd;
+  --color-basil-200: #ade0bd;
+  --color-basil-500: #2f9e5f;
+  --color-basil-600: #1f7a4a;
+  --color-basil-700: #18603a;
+  --color-basil-900: #0e3a23;
+  --color-lime-zest: #c8f169;
+  --color-tomato: #e5483b;
+  --color-saffron: #f2a516;
+  --color-cream: #fbf8f1;
+
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade: fade 0.2s ease-out;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+:root {
+  --bg: #fbf8f1;
+  --card: #ffffff;
+  --soft: #f3efe4;
+  --line: #e7e1d2;
+  --ink: #1d1f1a;
+  --muted: #6c6f63;
+}
+.dark {
+  --bg: #101411;
+  --card: #171d18;
+  --soft: #1e261f;
+  --line: #2a342c;
+  --ink: #eef1ea;
+  --muted: #98a196;
+}
+
+html, body, #root { min-height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+@utility bg-card { background-color: var(--card); }
+@utility bg-soft { background-color: var(--soft); }
+@utility bg-app { background-color: var(--bg); }
+@utility border-line { border-color: var(--line); }
+@utility text-muted { color: var(--muted); }
+@utility text-ink { color: var(--ink); }
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-basil-600 text-white hover:bg-basil-700 shadow-[0_6px_20px_-6px] shadow-basil-600/50;
+}
+@utility btn-outline {
+  @apply btn border bg-card;
+  border-color: var(--line);
+  &:hover { background: var(--soft); }
+}
+@utility btn-ghost {
+  @apply btn;
+  &:hover { background: var(--soft); }
+}
+@utility btn-danger {
+  @apply btn bg-tomato text-white hover:brightness-95;
+}
+
+@layer components {
+  .card { @apply rounded-3xl border p-5 sm:p-6; background: var(--card); border-color: var(--line); }
+  .input {
+    @apply w-full rounded-2xl border px-4 py-3 text-sm outline-none transition;
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .input:focus { border-color: var(--color-basil-500); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-basil-500) 18%, transparent); }
+  .input::placeholder { color: var(--muted); }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition; border-color: var(--line); }
+  .h-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--soft) 25%, var(--line) 50%, var(--soft) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.prose-chat p { margin: 0.35em 0; }
+.prose-chat ul, .prose-chat ol { margin: 0.35em 0; padding-left: 1.2em; }
+.prose-chat ul { list-style: disc; }
+.prose-chat ol { list-style: decimal; }
+.prose-chat strong { font-weight: 700; }
+
+.grain {
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}

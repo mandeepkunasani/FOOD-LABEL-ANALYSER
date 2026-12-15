@@ -1,0 +1,31 @@
+# Render Blueprint: FastAPI backend + managed PostgreSQL. Frontend goes on Vercel.
+services:
+  - type: web
+    name: foodde-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    preDeployCommand: alembic upgrade head
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.0"
+      - key: ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase: { name: foodde-db, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+databases:
+  - name: foodde-db
+    plan: free
